@@ -1,5 +1,5 @@
 #!/bin/bash
-# Sync runtime files, build local images, then start the Dify stack.
+# Deploy the local Dify stack: sync runtime files, build images, then start.
 
 set -euo pipefail
 

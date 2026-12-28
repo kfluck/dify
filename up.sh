@@ -1,5 +1,5 @@
 #!/bin/bash
-# Sync, build, and start the local Dify stack.
+# Deploy the local Dify stack: sync, build, and start.
 # Run from the Dify repository root: bash up.sh
 
 set -euo pipefail

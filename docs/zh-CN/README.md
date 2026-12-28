@@ -1,3 +1,5 @@
+语言：[English](../../README.md) | [简体中文](README.md)
+
 <h1 align="center">用 Dify 构建 AI 智能体和工作流</h1>
 
 <p align="center">Dify 是开源的 AI 应用开发平台。用画布连接模型、工具和数据，发布 Web 应用或 API。</p>
@@ -5,6 +7,7 @@
 <p align="center">
   <strong><a href="https://cloud.dify.ai">体验 Dify Cloud</a></strong> ·
   <strong><a href="#使用-docker-compose-自托管">用 Docker 自托管</a></strong> ·
+  <a href="#本地一键部署">本地一键部署</a> ·
   <a href="https://docs.dify.ai/zh/home">文档</a>
 </p>
 
@@ -127,6 +130,39 @@ docker compose ps --all
 [Docker 配置](../../docker/README.md#configure-dify) · [故障排查](../../docker/README.md#troubleshoot-setup-and-configuration) · [高级设置](ADVANCED_SETUP.md) · [从源码运行](https://docs.dify.ai/zh/self-host/deploy/advanced-deployments/local-source-code)
 
 使用 Docker Compose 在自己的基础设施上部署 Dify 社区版。如需单点登录（SSO）、基于角色的访问控制或专属支持，请了解 [Dify Enterprise](https://dify.ai/dify-enterprise)。
+
+## 本地一键部署
+
+从本仓库构建镜像，并把运行数据挂载到 `~/documents/container/server/dify`。所有命令都在仓库根目录执行。
+
+前置条件：Docker 守护进程正在运行，Docker Compose v2.35.0 或更高版本，本机 `80`、`443` 端口空闲。
+
+| 操作 | 命令 | 作用 |
+| --- | --- | --- |
+| 一键部署 | `bash up.sh` | 同步运行文件、构建本地镜像、启动整套服务 |
+| 一键停止 | `bash down.sh` | 停止并移除容器，保留挂载数据 |
+| 一键启动 | `bash start.sh` | 使用已有镜像启动，不重新构建 |
+
+首次部署或代码变更后用 `bash up.sh`。停止后再开用 `bash start.sh`。
+
+辅助命令：
+
+| 命令 | 作用 |
+| --- | --- |
+| `bash sync.sh` | 只同步 `~/documents/container/server/dify` 和 `docker/.env` |
+| `bash build.sh` | 只构建本地镜像，并拉取 plugin_daemon、sandbox 官方镜像 |
+
+服务就绪后，打开 [http://127.0.0.1/install](http://127.0.0.1/install) 完成管理员初始化。
+
+数据位置：
+
+- 应用存储：`~/documents/container/server/dify/volumes/app/storage`
+- PostgreSQL：`~/documents/container/server/dify/volumes/db/data`
+- Redis：`~/documents/container/server/dify/volumes/redis/data`
+- Weaviate：`~/documents/container/server/dify/volumes/weaviate`
+- 插件与沙箱：`~/documents/container/server/dify/volumes/plugin_daemon`、`sandbox`、`local_sandbox`
+
+`bash down.sh` 不会删除上述目录。相同说明见 [docker/local/README.md](../../docker/local/README.md)。英文版见 [README.md](../../README.md)。
 
 ## 社区与支持
 

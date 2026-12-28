@@ -1,3 +1,5 @@
+Language: [English](README.md) | [简体中文](docs/zh-CN/README.md)
+
 <h1 align="center">Build AI agents and workflows with Dify</h1>
 
 <p align="center">Use Dify’s open-source visual editor to connect models, tools, and data. Publish a web app or API.</p>
@@ -5,6 +7,7 @@
 <p align="center">
   <strong><a href="https://cloud.dify.ai">Try Dify Cloud</a></strong> ·
   <strong><a href="#self-host-with-docker-compose">Self-host with Docker</a></strong> ·
+  <a href="#local-one-click-deploy">Local one-click deploy</a> ·
   <a href="https://docs.dify.ai/en/home">Documentation</a>
 </p>
 
@@ -127,6 +130,39 @@ Once the services are ready, open [http://localhost/install](http://localhost/in
 [Docker configuration](docker/README.md#configure-dify) · [Troubleshooting](docker/README.md#troubleshoot-setup-and-configuration) · [Advanced setup](docs/ADVANCED_SETUP.md) · [Run from source](https://docs.dify.ai/en/self-host/deploy/advanced-deployments/local-source-code)
 
 Run Dify Community Edition on your own infrastructure with Docker Compose. For SSO, role-based access, and dedicated support, see [Dify Enterprise](https://dify.ai/dify-enterprise).
+
+## Local one-click deploy
+
+Build images from this repository and mount runtime data under `~/documents/container/server/dify`. Run every command from the repository root.
+
+Prerequisites: a running Docker daemon, Docker Compose v2.35.0 or later, and free host ports `80` and `443`.
+
+| Action | Command | What it does |
+| --- | --- | --- |
+| Deploy | `bash up.sh` | Sync runtime files, build local images, and start the stack |
+| Stop | `bash down.sh` | Stop and remove containers; keep mounted data |
+| Start | `bash start.sh` | Start from existing images without rebuilding |
+
+Use `bash up.sh` for the first deploy and after code changes. Use `bash start.sh` to bring the stack back after `bash down.sh`.
+
+Helper commands:
+
+| Command | What it does |
+| --- | --- |
+| `bash sync.sh` | Sync `~/documents/container/server/dify` and `docker/.env` only |
+| `bash build.sh` | Build local images and pull the official plugin_daemon and sandbox images |
+
+When the services are ready, open [http://127.0.0.1/install](http://127.0.0.1/install) to create the admin account.
+
+Mounted data:
+
+- App storage: `~/documents/container/server/dify/volumes/app/storage`
+- PostgreSQL: `~/documents/container/server/dify/volumes/db/data`
+- Redis: `~/documents/container/server/dify/volumes/redis/data`
+- Weaviate: `~/documents/container/server/dify/volumes/weaviate`
+- Plugins and sandboxes: `~/documents/container/server/dify/volumes/plugin_daemon`, `sandbox`, and `local_sandbox`
+
+`bash down.sh` does not delete these directories. See [docker/local/README.md](docker/local/README.md) for the same notes. Chinese version: [docs/zh-CN/README.md](docs/zh-CN/README.md).
 
 ## Community and support
 
