@@ -1,0 +1,49 @@
+# Local source builds. Overlay on docker-compose.yaml; do not edit the generated file.
+services:
+  api:
+    image: dify-api:local
+    build:
+      context: ..
+      dockerfile: docker/local/Dockerfile.api
+
+  api_websocket:
+    image: dify-api:local
+    build:
+      context: ..
+      dockerfile: docker/local/Dockerfile.api
+
+  worker:
+    image: dify-api:local
+    build:
+      context: ..
+      dockerfile: docker/local/Dockerfile.api
+
+  worker_external_agents:
+    image: dify-api:local
+    build:
+      context: ..
+      dockerfile: docker/local/Dockerfile.api
+
+  worker_beat:
+    image: dify-api:local
+    build:
+      context: ..
+      dockerfile: docker/local/Dockerfile.api
+
+  web:
+    image: dify-web:local
+    build:
+      context: ..
+      dockerfile: web/Dockerfile
+
+  agent_backend:
+    image: dify-agent-backend:local
+    build:
+      context: ..
+      dockerfile: dify-agent/Dockerfile
+
+  local_sandbox:
+    image: dify-agent-local-sandbox:local
+    build:
+      context: ..
+      dockerfile: dify-agent-runtime/docker/Dockerfile

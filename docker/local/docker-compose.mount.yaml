@@ -1,0 +1,82 @@
+# Bind runtime data and copied configs to DIFY_DEPLOY_ROOT.
+# Overlay on docker-compose.yaml; relative repo mounts stay unused for these paths.
+services:
+  init_permissions:
+    volumes: !override
+      - ${DIFY_DEPLOY_ROOT}/volumes/app/storage:/app/api/storage
+      - ${DIFY_DEPLOY_ROOT}/volumes/plugin_daemon:/app/plugin_daemon/storage
+
+  api:
+    volumes: !override
+      - ${DIFY_DEPLOY_ROOT}/volumes/app/storage:/app/api/storage
+
+  api_websocket:
+    volumes: !override
+      - ${DIFY_DEPLOY_ROOT}/volumes/app/storage:/app/api/storage
+
+  worker:
+    volumes: !override
+      - ${DIFY_DEPLOY_ROOT}/volumes/app/storage:/app/api/storage
+
+  worker_external_agents:
+    volumes: !override
+      - ${DIFY_DEPLOY_ROOT}/volumes/app/storage:/app/api/storage
+
+  db_postgres:
+    volumes: !override
+      - ${DIFY_DEPLOY_ROOT}/volumes/db/data:/var/lib/postgresql/data
+
+  redis:
+    volumes: !override
+      - ${DIFY_DEPLOY_ROOT}/volumes/redis/data:/data
+
+  sandbox:
+    volumes: !override
+      - ${DIFY_DEPLOY_ROOT}/volumes/sandbox/dependencies:/dependencies
+      - ${DIFY_DEPLOY_ROOT}/volumes/sandbox/conf:/conf
+
+  local_sandbox:
+    volumes: !override
+      - ${DIFY_DEPLOY_ROOT}/volumes/local_sandbox/home:/home/dify
+      - ${DIFY_DEPLOY_ROOT}/volumes/local_sandbox/workspace:/workspace
+
+  plugin_daemon:
+    volumes: !override
+      - ${DIFY_DEPLOY_ROOT}/volumes/plugin_daemon:/app/storage
+
+  weaviate:
+    volumes: !override
+      - ${DIFY_DEPLOY_ROOT}/volumes/weaviate:/var/lib/weaviate
+
+  agent_ssrf_proxy:
+    volumes: !override
+      - ${DIFY_DEPLOY_ROOT}/ssrf_proxy/squid-agent.conf.template:/etc/squid/squid.conf.template
+      - ${DIFY_DEPLOY_ROOT}/ssrf_proxy/squid-common.conf.template:/etc/squid/dify_common.conf.template
+      - ${DIFY_DEPLOY_ROOT}/ssrf_proxy/docker-agent-entrypoint.sh:/docker-entrypoint-mount.sh
+
+  ssrf_proxy:
+    volumes: !override
+      - ${DIFY_DEPLOY_ROOT}/ssrf_proxy/squid.conf.template:/etc/squid/squid.conf.template
+      - ${DIFY_DEPLOY_ROOT}/ssrf_proxy/squid-common.conf.template:/etc/squid/dify_common.conf.template
+      - ${DIFY_DEPLOY_ROOT}/ssrf_proxy/docker-entrypoint.sh:/docker-entrypoint-mount.sh
+
+  certbot:
+    volumes: !override
+      - ${DIFY_DEPLOY_ROOT}/volumes/certbot/conf:/etc/letsencrypt
+      - ${DIFY_DEPLOY_ROOT}/volumes/certbot/www:/var/www/html
+      - ${DIFY_DEPLOY_ROOT}/volumes/certbot/logs:/var/log/letsencrypt
+      - ${DIFY_DEPLOY_ROOT}/volumes/certbot/conf/live:/etc/letsencrypt/live
+      - ./certbot/update-cert.template.txt:/update-cert.template.txt
+      - ./certbot/docker-entrypoint.sh:/docker-entrypoint.sh
+
+  nginx:
+    volumes: !override
+      - ${DIFY_DEPLOY_ROOT}/nginx/nginx.conf.template:/etc/nginx/nginx.conf.template
+      - ${DIFY_DEPLOY_ROOT}/nginx/proxy.conf.template:/etc/nginx/proxy.conf.template
+      - ${DIFY_DEPLOY_ROOT}/nginx/https.conf.template:/etc/nginx/https.conf.template
+      - ${DIFY_DEPLOY_ROOT}/nginx/conf.d:/etc/nginx/conf.d
+      - ${DIFY_DEPLOY_ROOT}/nginx/docker-entrypoint.sh:/docker-entrypoint-mount.sh
+      - ${DIFY_DEPLOY_ROOT}/nginx/ssl:/etc/ssl
+      - ${DIFY_DEPLOY_ROOT}/volumes/certbot/conf/live:/etc/letsencrypt/live
+      - ${DIFY_DEPLOY_ROOT}/volumes/certbot/conf:/etc/letsencrypt
+      - ${DIFY_DEPLOY_ROOT}/volumes/certbot/www:/var/www/html

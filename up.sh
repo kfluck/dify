@@ -1,0 +1,9 @@
+#!/bin/bash
+# Sync, build, and start the local Dify stack.
+# Run from the Dify repository root: bash up.sh
+
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+cd "$ROOT"
+bash docker/local/up.sh
