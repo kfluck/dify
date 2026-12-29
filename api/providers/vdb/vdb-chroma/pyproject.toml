@@ -3,6 +3,8 @@ name = "dify-vdb-chroma"
 version = "0.0.1"
 dependencies = [
     "chromadb==0.5.20",
+    # pypika 0.48.9 uses ast.Str, which Python 3.14 removed.
+    "pypika>=0.51.1,<0.52.0",
 ]
 description = "Dify vector store backend (dify-vdb-chroma)."
 

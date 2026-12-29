@@ -71,11 +71,11 @@ RUN set -eu; \
     && mv /tmp/difyctl-bin /bin/difyctl
 
 # ── Runtime stage ────────────────────────────────────────────────────────────
-FROM python:3.13-slim-bookworm AS production
+FROM python:3.14-slim-bookworm AS production
 
-ARG NODE_VERSION=24.24.0
+ARG NODE_VERSION=26.15.0
 ARG PNPM_VERSION=11.9.0
-ARG UV_VERSION=0.13.4
+ARG UV_VERSION=0.14.0
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \

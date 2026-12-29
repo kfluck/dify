@@ -2,12 +2,12 @@
 # engine bundles and native dependencies at /app/knowledge-fs in the dedicated Celery workers.
 # Ordinary Dify API images do not rebuild or download a second copy of the private engine.
 # base image
-FROM python:3.13-slim-bookworm AS base
+FROM python:3.14-slim-bookworm AS base
 
 WORKDIR /app/api
 
 # Install uv
-ENV UV_VERSION=0.13.4
+ENV UV_VERSION=0.14.0
 
 RUN pip install --no-cache-dir uv==${UV_VERSION}
 
@@ -56,7 +56,7 @@ WORKDIR /app/api
 
 # Create non-root user
 ARG dify_uid=1001
-ARG NODE_PACKAGE_VERSION=24.24.0-1nodesource1
+ARG NODE_PACKAGE_VERSION=26.15.0-1nodesource1
 ARG NODESOURCE_KEY_FPR=6F71F525282841EEDAF851B42F59B5F99B1BE0B4
 RUN groupadd -r -g ${dify_uid} dify && \
     useradd -r -u ${dify_uid} -g ${dify_uid} -s /bin/bash dify && \

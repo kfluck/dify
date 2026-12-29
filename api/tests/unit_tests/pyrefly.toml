@@ -2,7 +2,7 @@ preset = "strict"
 project-includes = [".", "../helpers/unit", "../helpers/workflow", "../e2e_tests/contracts"]
 search-path = ["../.."]
 python-platform = "linux"
-python-version = "3.13.0"
+python-version = "3.14.0"
 infer-with-first-use = true
 min-severity = "warn"
 

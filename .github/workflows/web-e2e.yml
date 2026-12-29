@@ -98,7 +98,7 @@ jobs:
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           enable-cache: true
-          python-version: '3.13'
+          python-version: '3.14'
           cache-dependency-glob: api/uv.lock
 
       # API and web installs are independent, so overlap them; the browser
@@ -175,7 +175,7 @@ jobs:
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           enable-cache: true
-          python-version: '3.13'
+          python-version: '3.14'
           cache-dependency-glob: api/uv.lock
 
       # API and web installs are independent, so overlap them; the browser
@@ -246,7 +246,7 @@ jobs:
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           enable-cache: true
-          python-version: '3.13'
+          python-version: '3.14'
           cache-dependency-glob: |
             api/uv.lock
             dify-agent/uv.lock

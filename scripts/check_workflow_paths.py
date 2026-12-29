@@ -1,5 +1,5 @@
 # /// script
-# requires-python = ">=3.13"
+# requires-python = ">=3.14"
 # dependencies = ["pyyaml==6.0.3"]
 # ///
 """Reject workflow path patterns that match no tracked file.

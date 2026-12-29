@@ -156,7 +156,7 @@ jobs:
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           enable-cache: true
-          python-version: '3.13'
+          python-version: '3.14'
           cache-dependency-glob: |
             api/uv.lock
             dify-agent/uv.lock
@@ -522,7 +522,7 @@ jobs:
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           enable-cache: true
-          python-version: '3.13'
+          python-version: '3.14'
           cache-dependency-glob: api/uv.lock
       - name: Install native vector SDKs
         run: uv sync --project api --locked --dev --group vdb-qdrant --group vdb-elasticsearch --group vdb-weaviate
