@@ -10,7 +10,8 @@ LABEL maintainer="takatost@gmail.com"
 # RUN npm config set registry https://registry.npmmirror.com
 
 RUN apk add --no-cache tzdata
-RUN corepack enable
+# Node.js 25+ no longer distributes Corepack; install the repo-pinned pnpm directly.
+RUN npm install -g pnpm@12.30.1
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
 ARG NEXT_PUBLIC_BASE_PATH=""
@@ -29,7 +30,6 @@ COPY e2e/package.json /app/e2e/
 COPY sdks/nodejs-client/package.json /app/sdks/nodejs-client/
 COPY packages /app/packages
 
-RUN corepack install
 RUN pnpm install --frozen-lockfile --ignore-scripts
 
 

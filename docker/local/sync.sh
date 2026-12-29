@@ -23,6 +23,17 @@ mkdir -p \
   "$DIFY_DEPLOY_ROOT/nginx" \
   "$DIFY_DEPLOY_ROOT/ssrf_proxy"
 
+# local_sandbox runs as dify (1000:1000); bind mounts created by the host user must match.
+if [ "$(id -u)" -eq 0 ]; then
+  chown -R 1000:1000 \
+    "$DIFY_DEPLOY_ROOT/volumes/local_sandbox/home" \
+    "$DIFY_DEPLOY_ROOT/volumes/local_sandbox/workspace"
+else
+  sudo chown -R 1000:1000 \
+    "$DIFY_DEPLOY_ROOT/volumes/local_sandbox/home" \
+    "$DIFY_DEPLOY_ROOT/volumes/local_sandbox/workspace"
+fi
+
 cp -a "$DOCKER_DIR/nginx/." "$DIFY_DEPLOY_ROOT/nginx/"
 cp -a "$DOCKER_DIR/ssrf_proxy/squid-agent.conf.template" \
   "$DOCKER_DIR/ssrf_proxy/squid-common.conf.template" \

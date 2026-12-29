@@ -200,6 +200,8 @@ override-dependencies = [
     # which needs protobuf>=6.31.1. tablestore 6.4.8 still caps protobuf<6.
     "protobuf>=5.29.6,<6.0.0",
     "grpcio-status>=1.62.3,<1.75.1",
+    # spaCy 3.8.11 imports pydantic.v1, which cannot run on Python 3.14.
+    "spacy>=3.8.12,<4.0.0",
 ]
 
 [dependency-groups]
