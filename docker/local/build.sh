@@ -11,6 +11,8 @@ cd "$REPO_ROOT"
 
 API_DOCKERFILE="$LOCAL_DIR/Dockerfile.api"
 python3 "$LOCAL_DIR/prepare-api-dockerfile.py" "$REPO_ROOT/api/Dockerfile" "$API_DOCKERFILE"
+# BuildKit uses <dockerfile>.dockerignore; keep it aligned with the official API ignore rules.
+cp "$REPO_ROOT/api/Dockerfile.dockerignore" "$API_DOCKERFILE.dockerignore"
 
 echo "==> build dify-api:local"
 docker build -f "$API_DOCKERFILE" -t dify-api:local .
