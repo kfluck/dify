@@ -33,6 +33,9 @@ COPY dify-agent/src /app/dify-agent/src
 RUN uv sync --frozen --no-dev --no-editable --group evaluation
 
 # production stage
+# Overridden by `docker build --build-context tiktoken-cache=<dir>` in build.sh.
+FROM scratch AS tiktoken-cache
+
 FROM base AS production
 
 ENV FLASK_APP=app.py
@@ -118,7 +121,21 @@ RUN python -c 'import pathlib, nltk.pathsec as ps; p = pathlib.Path(ps.__file__)
 
 ENV TIKTOKEN_CACHE_DIR=/app/api/.tiktoken_cache
 
-RUN python -c "import tiktoken; tiktoken.encoding_for_model('gpt2')" \
+RUN --mount=type=bind,from=tiktoken-cache,target=/mnt/tiktoken-cache \
+    mkdir -p "${TIKTOKEN_CACHE_DIR}" \
+    && find /mnt/tiktoken-cache -maxdepth 1 -type f -exec cp {} "${TIKTOKEN_CACHE_DIR}/" \; \
+    && for attempt in 1 2 3 4 5; do \
+        if timeout 300 python -c "import functools, requests, tiktoken; requests.get = functools.partial(requests.get, timeout=(20, 60)); tiktoken.encoding_for_model('gpt2')"; then \
+            break; \
+        fi; \
+        find "${TIKTOKEN_CACHE_DIR}" -name '*.tmp' -delete; \
+        if [ "$attempt" = 5 ]; then \
+            echo "failed to load tiktoken encodings after $attempt attempts" >&2; \
+            exit 1; \
+        fi; \
+        echo "tiktoken download failed (attempt $attempt/5), retrying" >&2; \
+        sleep $((attempt * 5)); \
+    done \
     && chown -R dify:dify ${TIKTOKEN_CACHE_DIR}
 
 # Pre-install the spaCy model unstructured needs, so document extraction works offline and as non-root
